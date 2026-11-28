@@ -69,9 +69,9 @@
   width: fit-content;
 }
 
-@media (max-width: 768px) {
-  .product-details-container {
-    flex-direction: column;
-    margin: 20px;
-  }
+.b{
+margin:5px;
+background-color:orange ;
+border-color: #ffffff;
+border-radius: 5px;
 }

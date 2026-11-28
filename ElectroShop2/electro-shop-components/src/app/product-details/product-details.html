@@ -1,24 +1,25 @@
-<h1 class="section-title">Laptop Details</h1>
 
 <div class="product-details-container">
 
   <div class="product-image">
-    <img [src]="productImage" [alt]="productName">
-  </div>
+<img [src]="productImage" [alt]="ProductName">  </div>
 
   <div class="product-info">
 
-    <h2 class="product-name">{{ productName }}</h2>
+    <h2 class="product-name">{{ProductName }}</h2>
 
-    <p class="product-description">{{ productDescription }}</p>
+    <p class="product-description">{{ ProductDescription }}</p>
 
-    <p class="product-price">Price: {{ productPrice }} USD</p>
+    <p class="product-price">Price: {{ ProductPrice }} USD</p>
 
-    <p class="product-quantity">Quantity: {{ quantity }}</p>
-
-    <p class="product-status">
-      Status: {{ isAvailable ? 'Available' : 'Out of Stock' }}
+      <p class="product-status">
+      Status: {{ ProductAvailability ? 'Available' : 'Out of Stock' }}
     </p>
+    <p>Quantity: {{ quantity() }}</p>
+    <button class="b"   (click)="add()">[+]</button>
+    <button class="b"   (click)="delete()">[-]</button>
+    <button  class="b" (click)="addtocart()">[add to cart]</button>
+  
 
     <p class="product-discount">
       Discount: {{ discountPercentage }}%

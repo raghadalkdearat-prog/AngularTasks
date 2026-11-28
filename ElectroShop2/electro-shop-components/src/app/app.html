@@ -1,5 +1,18 @@
 <app-header></app-header>
 <app-navbar></app-navbar>
 <app-product-list></app-product-list>
-<app-product-details></app-product-details>
+<app-product-details
+  [ProductName]="ProductName()"
+  [ProductDescription]="ProductDescription()"
+  [ProductPrice]="ProductPrice()"
+  [ProductAvailability]="ProductAvailability()"
+(cartData)="receiveCartData($event)"  >
+</app-product-details>
+<app-shopping-cart
+  [productName]="selectedProductName()"
+  [quantity]="selectedQuantity()"
+  [productPrice]="selectedProductPrice()">
+</app-shopping-cart>
 <app-footer></app-footer>
+
+
