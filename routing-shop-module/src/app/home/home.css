@@ -1,0 +1,95 @@
+h1 {
+  text-align: center;
+  color: #ff7900;
+  font-size: 36px;
+  margin-top: 30px;
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+}
+
+p {
+  text-align: center;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Special Offers */
+
+.offers {
+  background-color: #fff3e6;
+  padding: 25px;
+  margin: 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Buttons */
+
+button {
+  background-color: #ff7900;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e66d00;
+}
+
+/* ElectroShop Overview */
+
+.overview {
+  background-color: #eff3f8;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 15px;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.overview h3 {
+  color: #ff7900;
+  margin: 5px;
+  font-size: 16px;
+}
+
+.overview p {
+  color: #222;
+  font-weight: bold;
+  margin: 5px;
+}
+
+/* Featured Products */
+
+.featured-products {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-card {
+  width: 250px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: white;
+  text-align: center;
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+
+.product-card h3 {
+  color: #333;
+}

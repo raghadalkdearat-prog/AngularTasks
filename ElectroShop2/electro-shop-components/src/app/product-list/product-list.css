@@ -74,3 +74,18 @@
   color: #64748b;
   cursor: not-allowed;
 }
+.discount-card {
+  border: 2px solid rgb(0, 255, 4);
+}
+
+.available-card {
+  background-color: #f0fff4;
+}
+
+.unavailable-card {
+  background-color: #fff0f0;
+}
+
+.premium-card {
+  box-shadow: 0 0 18px rgba(0, 68, 255, 0.5);
+}

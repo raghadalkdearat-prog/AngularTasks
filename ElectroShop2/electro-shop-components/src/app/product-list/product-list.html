@@ -1,95 +1,106 @@
 <h1 class="section-title">Our Products</h1>
+<div class="categories">
 
+  <h2>Product Categories</h2>
+
+  <p>All Products | Electronics | Accessories</p>
+
+  @if (selectedCategory === 'All Products') {
+    <p>Showing All Products</p>
+  } @else if (selectedCategory === 'Electronics') {
+    <p>Showing Electronics Products</p>
+  } @else if (selectedCategory === 'Accessories') {
+    <p>Showing Accessories Products</p>
+  } @else {
+    <p>Unknown Category</p>
+  }
+
+</div>
 <div class="products-container">
 
-  <!-- Product 1 -->
-  <div class="product-card">
-    <h2 class="product-name">{{ products[0].name }}</h2>
-    <p class="product-description">{{ products[0].description }}</p>
+  @for (product of products; track product.id) {
 
-    <img class="product-image" 
-         [src]="products[0].Image" 
-         [alt]="products[0].name">
+    <div class="product-card"
+     [ngClass]="{
+       'discount-card': product.discount > 0,
+       'available-card': product.isAvailable,
+       'unavailable-card': !product.isAvailable,
+       'premium-card': product.price > 500
+     }"
+     
+      [ngStyle]="{
+       'opacity': product.isAvailable ? 1 : 0.5
+     }">
+     >
 
-    <p class="product-price">Price: {{ products[0].price }} USD</p>
+      <img [src]="product.image" [alt]="product.name">
 
-    <button class="buy-button"
-            (click)="alertMessage(products[0].name)"
-            [disabled]="!products[0].Availability">
-      Buy Now
-    </button>
-  </div>
+      <h2>{{ product.name }}</h2>
 
-  <!-- Product 2 -->
-  <div class="product-card">
-    <h2 class="product-name">{{ products[1].name }}</h2>
-    <p class="product-description">{{ products[1].description }}</p>
+      <p>{{ product.description }}</p>
 
-    <img class="product-image" 
-         [src]="products[1].Image" 
-         [alt]="products[1].name">
+<p [ngStyle]="{
+  'color': product.discount > 0 ? 'red' : 'black',
+  'font-size': product.price > 500 ? '24px' : '16px'
+}">
+  Price: {{ product.price }} JD
+</p>
+      <p>Category: {{ product.category }}</p>
 
-    <p class="product-price">Price: {{ products[1].price }} USD</p>
+      <p>Discount: {{ product.discount }}%</p>
 
-    <button class="buy-button"
-            (click)="alertMessage(products[1].name)"
-            [disabled]="!products[1].Availability">
-      Buy Now
-    </button>
-  </div>
+  @if (product.isAvailable) {
+    <p>Available</p>
+} @else {
+    <p>Out of Stock</p>
+}
+@if(product.discount>0){
+  <p>Special Offer</p>
+}@else{
+  <p>No discount</p>
+}
+@if (product.isAvailable) {
+  <button class="buy" (click)="alertMessage(product.name)">
+    Buy Now
+  </button>
+}
+@if(product.price>500){
+ <p>Premium Product</p>
+}
 
-  <!-- Product 3 -->
-  <div class="product-card">
-    <h2 class="product-name">{{ products[2].name }}</h2>
-    <p class="product-description">{{ products[2].description }}</p>
 
-    <img class="product-image" 
-         [src]="products[2].Image" 
-         [alt]="products[2].name">
 
-    <p class="product-price">Price: {{ products[2].price }} USD</p>
+    </div>
 
-    <button class="buy-button"
-            (click)="alertMessage(products[2].name)"
-            [disabled]="!products[2].Availability">
-      Buy Now
-    </button>
-  </div>
+  }
 
-  <!-- Product 4 -->
-  <div class="product-card">
-    <h2 class="product-name">{{ products[3].name }}</h2>
-    <p class="product-description">{{ products[3].description }}</p>
+</div>
+<div class="order-status">
 
-    <img class="product-image" 
-         [src]="products[3].Image" 
-         [alt]="products[3].name">
+  <h2>Order Status</h2>
 
-    <p class="product-price">Price: {{ products[3].price }} USD</p>
+  @switch (orderStatus) {
 
-    <button class="buy-button"
-            (click)="alertMessage(products[3].name)"
-            [disabled]="!products[3].Availability">
-      Buy Now
-    </button>
-  </div>
+    @case ('Pending') {
+      <p>Your order is waiting for confirmation.</p>
+    }
 
-  <!-- Product 5 -->
-  <div class="product-card">
-    <h2 class="product-name">{{ products[4].name }}</h2>
-    <p class="product-description">{{ products[4].description }}</p>
+    @case ('Processing') {
+      <p>Your order is being prepared.</p>
+    }
 
-    <img class="product-image" 
-         [src]="products[4].Image" 
-         [alt]="products[4].name">
+    @case ('Shipped') {
+      <p>Your order has been shipped.</p>
+    }
 
-    <p class="product-price">Price: {{ products[4].price }} USD</p>
+    @case ('Delivered') {
+      <p>Your order has been delivered.</p>
+    }
 
-    <button class="buy-button"
-            (click)="alertMessage(products[4].name)"
-            [disabled]="!products[4].Availability">
-      Buy Now
-    </button>
-  </div>
+    @default {
+      <p>Unknown Order Status.</p>
+    }
+
+  }
 
 </div>

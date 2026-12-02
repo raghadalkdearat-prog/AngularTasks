@@ -1,0 +1,39 @@
+<h2>Product Details</h2>
+
+@if (selectedProduct) {
+
+  <div class="details-card">
+
+    <img [src]="selectedProduct.image"
+         [alt]="selectedProduct.name">
+
+    <h3>{{ selectedProduct.name }}</h3>
+    <p>{{ selectedProduct.description }}</p>
+
+    <p>Price: {{ selectedProduct.price }} JD</p>
+
+    <p>Category: {{ selectedProduct.category }}</p>
+
+    <p>
+      Status: {{ selectedProduct.isAvailable
+        ? 'Available' : 'Out of Stock' }}
+    </p>
+
+    @if (selectedProduct.discount > 0) {
+      <p>Discount: {{ selectedProduct.discount }}%</p>
+    } @else {
+      <p>No Discount</p>
+    }
+
+  </div>
+
+} @else {
+
+  <h2>Product Not Found</h2>
+  <p>This product does not exist.</p>
+
+}
+
+<button routerLink="/products">
+  Back to Products
+</button>

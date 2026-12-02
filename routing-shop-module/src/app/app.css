@@ -1,0 +1,13 @@
+a{
+    margin: 10px;
+    background-color: #f7943e;
+    color: rgb(0, 0, 0);
+}
+a:hover{
+    color: white;
+}
+nav{
+    background-color: #f7943e;
+    padding: 10px;
+    text-align: center;
+}

@@ -1,0 +1,64 @@
+<h1>ElectroShop</h1>
+<h2>Welcome to our website</h2>
+
+<p>
+  ElectroShop is an online electronics store offering
+  a wide range of products, including laptops, smartphones,
+  headphones, and accessories, at affordable prices.
+</p>
+
+<section class="offers">
+  <h2>Special Offers</h2>
+  <p>Enjoy up to 30% off on selected electronics!</p>
+  <p>Limited-time offers. Don't miss out!</p>
+
+  <button (click)="goToProducts()">
+    Shop Now
+  </button>
+
+  <button (click)="goTocategories()">
+    Categories
+  </button>
+</section>
+
+
+
+
+<div class="overview">
+  <h3>ELECTROSHOP OVERVIEW</h3>
+
+  <p>
+    {{ totalProducts }} Total Products |
+    {{ availableProducts }} Available Products
+  </p>
+</div>
+
+
+
+
+<section>
+  <h2>Featured Products</h2>
+
+  <div class="featured-products">
+
+    @for (product of featuredProducts; track product.id) {
+
+      <div class="product-card">
+
+        <img [src]="product.image" [alt]="product.name">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.description }}</p>
+
+        <p>Price: {{ product.price }} JD</p>
+
+        <button [routerLink]="['/products', product.id]">
+          View Details
+        </button>
+
+      </div>
+    }
+
+  </div>
+</section>

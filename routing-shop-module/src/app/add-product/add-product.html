@@ -1,0 +1,48 @@
+<h2>Add New Product</h2>
+
+<form #productForm="ngForm" (ngSubmit)="addProduct()">
+
+  <label>Product Name</label>
+  <input type="text" [(ngModel)]="name" name="name" required>
+<br>
+<br>
+  <label>Description</label>
+  <textarea [(ngModel)]="description" name="description" required></textarea>
+<br>
+<br>
+
+  <label>Price</label>
+  <input type="number" [(ngModel)]="price" name="price" min="0" required>
+<br>
+<br>
+
+  <label>Category</label>
+  <select [(ngModel)]="category" name="category" required>
+    <option value="">Select Category</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Accessories">Accessories</option>
+  </select>
+<br>
+<br>
+
+  <label>Image URL</label>
+  <input type="text" [(ngModel)]="image" name="image" required>
+<br>
+<br>
+
+  <label>
+    <input type="checkbox" [(ngModel)]="isAvailable" name="isAvailable">
+    Available
+  </label>
+<br>
+<br>
+
+  <label>Discount</label>
+  <input type="number" [(ngModel)]="discount" name="discount" min="0" max="100" required>
+<br>
+<br>
+  <button type="submit" [disabled]="productForm.invalid">
+    Add Product
+  </button>
+
+</form>
