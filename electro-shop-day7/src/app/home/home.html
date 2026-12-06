@@ -1,0 +1,60 @@
+<!-- Welcome Section -->
+<section class="welcome-section">
+    <h1>{{ welcomeMessage | titlecase }}</h1>
+    <p>{{ storeDescription }}</p>
+</section>
+
+<!-- Product Statistics -->
+<section class="statistics">
+
+    <div class="stat-card">
+        <h2>{{ totalProducts }}</h2>
+        <p>Total Products</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ availableProducts }}</h2>
+        <p>Available Products</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ discountedProducts }}</h2>
+        <p>Discounted Products</p>
+    </div>
+
+</section>
+
+<!-- Featured Products -->
+<section class="featured-section">
+
+    <h2>Featured Products</h2>
+
+    <div class="products-container">
+
+        @for (product of featuredProducts | slice:0:4; track product.id) {
+
+            <div class="product-card">
+
+                <img [src]="product.image" [alt]="product.name">
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="price">
+                    {{ product.price | currency:'JOD':'code':'1.2-2' }}
+                </p>
+
+                <p class="discount">
+                    Discount: {{ product.discount / 100 | percent }}
+                </p>
+
+                <button (click)="viewDetails(product.id)">
+                    View Details
+                </button>
+
+            </div>
+
+        }
+
+    </div>
+
+</section>
