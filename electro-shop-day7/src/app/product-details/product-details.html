@@ -1,46 +1,50 @@
 @if (selectedProduct) {
 
-    <div class="product-details">
+  <div class="details">
 
-        <img [src]="selectedProduct.image"
-             [alt]="selectedProduct.name">
+    <img [src]="selectedProduct.thumbnail"
+         [alt]="selectedProduct.title">
 
-        <h1>{{ selectedProduct.name | titlecase }}</h1>
+    <h1>{{ selectedProduct.title }}</h1>
 
-        <p>ID: {{ selectedProduct.id }}</p>
+    <p>{{ selectedProduct.description }}</p>
 
-        <p>Category: {{ selectedProduct.category | titlecase }}</p>
+    <p>Brand: {{ selectedProduct.brand || 'Not Available' }}</p>
 
-        <p>{{ selectedProduct.description | slice:0:100 }}</p>
+    <p>Category: {{ selectedProduct.category | titlecase }}</p>
 
-        <p>
-            Original Price:
-            {{ selectedProduct.price | currency:'JOD':'code' }}
-        </p>
+    <p>Rating: {{ selectedProduct.rating }} / 5</p>
 
-        <p>
-            Discount:
-            {{ selectedProduct.discount / 100 | percent }}
-        </p>
+    <p>Original Price: {{ selectedProduct.price | currency:'USD' }}</p>
 
-        <h3>
-            Final Price: JOD {{ finalPrice | number:'1.2-2' }}
-        </h3>
+    @if (selectedProduct.discountPercentage > 0) {
 
-        @if (selectedProduct.isAvailable) {
-            <p class="available">Available</p>
-        } @else {
-            <p class="unavailable">Out of Stock</p>
-        }
+      <p>Discount: {{ selectedProduct.discountPercentage }}%</p>
 
-        <button routerLink="/products">Back to Products</button>
+      <p class="final-price">
+        Final Price: {{ finalPrice | currency:'USD' }}
+      </p>
 
-    </div>
+    }
+
+    <p>Stock: {{ selectedProduct.stock }}</p>
+
+    @if (selectedProduct.stock > 0) {
+      <p class="available">Available</p>
+    } @else {
+      <p class="unavailable">Out of Stock</p>
+    }
+<button
+  (click)="addToCart(selectedProduct)"
+  [disabled]="selectedProduct.stock <= 0">
+  Add to Cart
+</button>
+    <button routerLink="/products">
+      Back to Products
+    </button>
+
+  </div>
 
 } @else {
-
-    <h2>Product Not Found</h2>
-
-    <button routerLink="/products">Back to Products</button>
-
+  <p>Loading product...</p>
 }

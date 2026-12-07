@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
 
@@ -11,28 +11,43 @@ import { Product } from '../models/product.model';
 export class Categories implements OnInit {
 
   private productService = inject(ProductService);
+  private cdr = inject(ChangeDetectorRef);
 
   categories: string[] = [];
+
+  electronicsCategories: string[] = [
+    'laptops',
+    'smartphones',
+    'tablets',
+    'mobile-accessories'
+  ];
+
   selectedCategory: string = '';
+
   filteredProducts: Product[] = [];
 
   ngOnInit(): void {
-    this.categories = this.productService.getCategories();
+    this.productService.getCategories().subscribe(response => {
 
-    if (this.categories.length > 0) {
-      this.selectCategory(this.categories[0]);
-    }
+      this.categories = response.filter(category =>
+        this.electronicsCategories.includes(category)
+      );
+
+      this.cdr.markForCheck();
+    });
   }
+  
 
   selectCategory(category: string): void {
+
     this.selectedCategory = category;
 
-    this.filteredProducts =
-      this.productService.getProductsByCategory(category);
-  }
+    this.productService.getProductsByCategory(category)
+      .subscribe(response => {
 
-  getCategoryCount(category: string): number {
-    return this.productService.getProductsByCategory(category).length;
-  }
+        this.filteredProducts = response.products;
+        this.cdr.markForCheck();
 
+      });
+  }
 }

@@ -1,5 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
 
@@ -12,33 +11,45 @@ import { Product } from '../models/product.model';
 export class Home implements OnInit {
 
   private productService = inject(ProductService);
-  private router = inject(Router);
-
-  welcomeMessage: string = 'welcome to electroshop';
-
-  storeDescription: string =
-    'Discover our latest electronic products and special offers.';
+  private cdr = inject(ChangeDetectorRef);
 
   featuredProducts: Product[] = [];
 
-  totalProducts: number = 0;
-  availableProducts: number = 0;
-  discountedProducts: number = 0;
+  totalProducts = 0;
+  availableProducts = 0;
+  discountedProducts = 0;
+
+  electronicsCategories: string[] = [
+    'laptops',
+    'smartphones',
+    'tablets',
+    'mobile-accessories'
+  ];
 
   ngOnInit(): void {
 
-    this.featuredProducts = this.productService.getProducts();
+    this.productService.getProducts().subscribe(response => {
 
-    const counts = this.productService.getProductCount();
+      const products = response.products.filter(product =>
+        this.electronicsCategories.includes(product.category)
+      );
 
-    this.totalProducts = counts.total;
-    this.availableProducts = counts.available;
-    this.discountedProducts = counts.discounted;
+      this.featuredProducts = products.slice(0, 4);
 
-  }
+      this.totalProducts = products.length;
 
-  viewDetails(id: number): void {
-    this.router.navigate(['/products', id]);
+      this.availableProducts = products.filter(
+        product => product.stock > 0
+      ).length;
+
+      this.discountedProducts = products.filter(
+        product => product.discountPercentage > 0
+      ).length;
+
+      this.cdr.markForCheck();
+
+    });
+
   }
 
 }

@@ -1,0 +1,27 @@
+.confirmation {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 1px solid gray;
+  text-align: center;
+}
+
+h1 {
+  color: green;
+}
+
+h2 {
+  color: orange;
+}
+
+p {
+  padding: 5px;
+}
+
+button {
+  background-color: orange;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+}

@@ -1,58 +1,34 @@
-<h1>All Products</h1>
+<h1>Electronics Products</h1>
 
 <div class="products-container">
 
-    @for (product of products; track product.id) {
+  @for (product of products; track product.id) {
 
-        <div class="product-card"
-             [ngClass]="{
-                'available': product.isAvailable,
-                'unavailable': !product.isAvailable,
-                'discounted': product.discount > 0
-             }">
+    <div class="product-card">
 
-            <img [src]="product.image" [alt]="product.name">
+      <img [src]="product.thumbnail" [alt]="product.title">
 
-            <h2>{{ product.name | uppercase }}</h2>
+      <h3>{{ product.title }}</h3>
 
-            <p class="category">
-                {{ product.category | titlecase }}
-            </p>
+      <p>Price: {{ product.price | currency:'USD' }}</p>
 
-            <p>
-                {{ product.description | slice:0:50 }}
-            </p>
+      <p>Category: {{ product.category | titlecase }}</p>
 
-            <p class="price">
-                {{ product.price | currency:'JOD':'code':'1.2-2' }}
-            </p>
+      <p>Brand: {{ product.brand || 'Not Available' }}</p>
 
-            <p>
-                Price Value: {{ product.price | number:'1.2-2' }}
-            </p>
+      <p>Rating: {{ product.rating }} / 5</p>
 
-            <p [ngClass]="{
-                'high-discount': product.discount >= 20,
-                'normal-discount': product.discount < 20
-            }">
-                Discount: {{ product.discount / 100 | percent }}
-            </p>
+      @if (product.discountPercentage > 0) {
+        <p class="discount">
+          Discount: {{ product.discountPercentage }}%
+        </p>
+      }
 
-            @if (product.isAvailable) {
-                <p class="available-text">Available</p>
-            } @else {
-                <p class="unavailable-text">Out of Stock</p>
-            }
+      <button [routerLink]="['/products', product.id]">
+        View Details
+      </button>
 
-            @if (product.discount > 0) {
-                <span class="offer-label">Special Offer</span>
-            }
-
-            <button (click)="viewDetails(product.id)">
-                View Details
-            </button>
-
-        </div>
-    }
+    </div>
+  }
 
 </div>

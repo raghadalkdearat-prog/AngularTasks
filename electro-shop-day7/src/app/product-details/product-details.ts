@@ -1,7 +1,8 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
+import { CartService } from '../services/cart.service';
 
 @Component({
   selector: 'app-product-details',
@@ -13,6 +14,8 @@ export class ProductDetails implements OnInit {
 
   private productService = inject(ProductService);
   private route = inject(ActivatedRoute);
+  private cdr = inject(ChangeDetectorRef);
+  private cartService = inject(CartService);
 
   productId: number = 0;
   selectedProduct: Product | undefined;
@@ -20,14 +23,25 @@ export class ProductDetails implements OnInit {
 
   ngOnInit(): void {
 
-    this.productId = Number(this.route.snapshot.paramMap.get('id'));
+    this.productId = Number(
+      this.route.snapshot.paramMap.get('id')
+    );
 
-    this.selectedProduct =
-      this.productService.getProductById(this.productId);
+    this.productService.getProductById(this.productId)
+      .subscribe(response => {
 
-    if (this.selectedProduct) {
-      this.finalPrice = this.selectedProduct.price -
-        (this.selectedProduct.price * this.selectedProduct.discount / 100);
-    }
+        this.selectedProduct = response;
+
+        this.finalPrice = response.price -
+          (response.price * response.discountPercentage / 100);
+
+        this.cdr.markForCheck();
+      });
   }
+
+  addToCart(product: Product): void {
+    this.cartService.addToCart(product);
+    alert('Product added to cart!');
+  }
+
 }

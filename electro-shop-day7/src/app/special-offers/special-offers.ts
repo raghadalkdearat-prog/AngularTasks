@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
 
@@ -12,14 +12,30 @@ export class SpecialOffers implements OnInit {
 
   private productService = inject(ProductService);
 
-  offers: Product[] = [];
+  offers = signal<Product[]>([]);
+
+  electronicsCategories: string[] = [
+    'laptops',
+    'smartphones',
+    'tablets',
+    'mobile-accessories'
+  ];
 
   ngOnInit(): void {
-    this.offers = this.productService.getDiscountedProducts();
+    this.productService.getProducts().subscribe(response => {
+
+      this.offers.set(
+        response.products.filter(product =>
+          this.electronicsCategories.includes(product.category)
+          && product.discountPercentage > 0
+        )
+      );
+
+    });
   }
 
   calculateFinalPrice(product: Product): number {
-    return product.price - (product.price * product.discount / 100);
+    return product.price -
+      (product.price * product.discountPercentage / 100);
   }
-
 }

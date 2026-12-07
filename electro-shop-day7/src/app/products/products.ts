@@ -1,5 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
 
@@ -12,15 +11,31 @@ import { Product } from '../models/product.model';
 export class Products implements OnInit {
 
   private productService = inject(ProductService);
-  private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   products: Product[] = [];
 
+  electronicsCategories: string[] = [
+    'laptops',
+    'smartphones',
+    'tablets',
+    'mobile-accessories'
+  ];
+
   ngOnInit(): void {
-    this.products = this.productService.getProducts();
+
+    this.productService.getProducts().subscribe(response => {
+
+      this.products = response.products.filter(product =>
+        this.electronicsCategories.includes(product.category)
+      );
+
+      console.log(this.products);
+
+      this.cdr.markForCheck();
+
+    });
+
   }
 
-  viewDetails(id: number): void {
-    this.router.navigate(['/products', id]);
-  }
 }

@@ -1,0 +1,47 @@
+@if (orderDetails(); as order) {
+
+  <div class="confirmation">
+
+    <h1>Order Confirmed Successfully!</h1>
+
+    <p>Thank you, {{ order.customer.fullName }}!</p>
+
+    <p>Order ID: {{ order.orderId }}</p>
+
+    <h2>Customer Information</h2>
+
+    <p>Name: {{ order.customer.fullName }}</p>
+
+    <p>Email: {{ order.customer.email }}</p>
+
+    <p>Phone: {{ order.customer.phone }}</p>
+
+    <p>Delivery Address: {{ order.customer.address }}</p>
+
+    <h2>Ordered Products</h2>
+
+    @for (item of order.products; track item.product.id) {
+
+      <p>
+        {{ item.product.title }} × {{ item.quantity }}
+      </p>
+
+    }
+
+    <h2>Total: {{ order.total | currency:'USD' }}</h2>
+
+    <button routerLink="/products">
+      Continue Shopping
+    </button>
+
+  </div>
+
+} @else {
+
+  <p>No order found.</p>
+
+  <button routerLink="/products">
+    Back to Products
+  </button>
+
+}

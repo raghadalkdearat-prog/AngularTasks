@@ -2,78 +2,44 @@
 
 <div class="categories">
 
-    @for (category of categories; track category) {
+  @for (category of categories; track category) {
 
-        <button
-            (click)="selectCategory(category)"
-            [ngClass]="{'selected': selectedCategory === category}">
+    <button
+      (click)="selectCategory(category)"
+      [ngClass]="{'selected': selectedCategory === category}">
 
-            {{ category | titlecase }}
-            ({{ getCategoryCount(category) }})
+      {{ category | titlecase }}
 
-        </button>
+    </button>
 
-    }
+  }
 
 </div>
 
 <h2>{{ selectedCategory | titlecase }}</h2>
 
-@switch (selectedCategory) {
+<div class="products-container">
 
-    @case ('Laptops') {
-        <p>Explore our latest laptops.</p>
-    }
+  @for (product of filteredProducts; track product.id) {
 
-    @case ('Smartphones') {
-        <p>Discover our latest smartphones.</p>
-    }
+    <div class="product-card">
 
-    @case ('Accessories') {
-        <p>Find accessories for your devices.</p>
-    }
+      <img [src]="product.thumbnail" [alt]="product.title">
 
-    @case ('Gaming') {
-        <p>Discover gaming products.</p>
-    }
+      <h3>{{ product.title }}</h3>
 
-    @case ('Home Appliances') {
-        <p>Explore home appliances.</p>
-    }
+      <p>{{ product.brand }}</p>
 
-    @default {
-        <p>Select a category.</p>
-    }
-}
+      <p>{{ product.price | currency:'USD' }}</p>
 
-@if (filteredProducts.length === 0) {
+      <p>Rating: {{ product.rating }}</p>
 
-    <p>No products available in this category.</p>
-
-} @else {
-
-    <div class="products-container">
-
-        @for (product of filteredProducts; track product.id) {
-
-            <div class="product-card">
-
-                <img [src]="product.image" [alt]="product.name">
-
-                <h3>{{ product.name }}</h3>
-
-                <p>{{ product.description }}</p>
-
-                <p>{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
-
-                <button [routerLink]="['/products', product.id]">
-                    View Details
-                </button>
-
-            </div>
-
-        }
+      <button [routerLink]="['/products', product.id]">
+        View Details
+      </button>
 
     </div>
 
-}
+  }
+
+</div>

@@ -1,0 +1,43 @@
+<h1>Product Management</h1>
+
+@if (product()) {
+
+  <h2>Current Product</h2>
+
+  <img [src]="product()?.images?.[0]" width="150">
+
+  <p>Title: {{ product()?.title }}</p>
+  <p>Description: {{ product()?.description }}</p>
+  <p>Category: {{ product()?.category }}</p>
+  <p>Price: {{ product()?.price }} $</p>
+
+  <hr>
+
+  <h2>Edit Product</h2>
+
+  <form>
+
+    <label>Title</label>
+    <input name="title" [(ngModel)]="productData.title">
+
+    <label>Description</label>
+    <input name="description" [(ngModel)]="productData.description">
+
+    <label>Category</label>
+    <input name="category" [(ngModel)]="productData.category">
+
+    <label>Price</label>
+    <input type="number" name="price" [(ngModel)]="productData.price" > <button type="button" (click)="changePrice()">Edit Price</button>   
+
+
+<hr>
+    <button type="button" (click)="updateProduct()">Edit Product</button>
+
+
+    <button type="button" (click)="deleteProduct()">DELETE</button>
+
+  </form>
+
+} @else {
+  <p>No product to display</p>
+}

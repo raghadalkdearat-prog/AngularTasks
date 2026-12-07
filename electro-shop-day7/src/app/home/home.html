@@ -1,7 +1,7 @@
 <!-- Welcome Section -->
 <section class="welcome-section">
-    <h1>{{ welcomeMessage | titlecase }}</h1>
-    <p>{{ storeDescription }}</p>
+    <h1>Welcome to ElectroShop</h1>
+    <p>Everything You Need in One Place</p>
 </section>
 
 <!-- Product Statistics -->
@@ -31,23 +31,23 @@
 
     <div class="products-container">
 
-        @for (product of featuredProducts | slice:0:4; track product.id) {
+        @for (product of featuredProducts; track product.id) {
 
             <div class="product-card">
 
-                <img [src]="product.image" [alt]="product.name">
+                <img [src]="product.thumbnail" [alt]="product.title">
 
-                <h3>{{ product.name }}</h3>
+                <h3>{{ product.title }}</h3>
 
                 <p class="price">
-                    {{ product.price | currency:'JOD':'code':'1.2-2' }}
+                    {{ product.price | currency:'USD' }}
                 </p>
 
                 <p class="discount">
-                    Discount: {{ product.discount / 100 | percent }}
+                    Discount: {{ product.discountPercentage / 100 | percent }}
                 </p>
 
-                <button (click)="viewDetails(product.id)">
+                <button [routerLink]="['/products', product.id]">
                     View Details
                 </button>
 

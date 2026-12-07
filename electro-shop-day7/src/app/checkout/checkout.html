@@ -1,0 +1,68 @@
+<h1>Checkout</h1>
+
+@if (cartItems().length > 0) {
+
+  <form #checkoutForm="ngForm"
+        (ngSubmit)="confirmOrder()">
+
+    <h2>Customer Information</h2>
+
+    <label>Full Name</label>
+    <input type="text"
+           name="fullName"
+           [(ngModel)]="customer.fullName"
+           required>
+
+    <label>Email</label>
+    <input type="email"
+           name="email"
+           [(ngModel)]="customer.email"
+           required email>
+
+    <label>Phone Number</label>
+    <input type="tel"
+           name="phone"
+           [(ngModel)]="customer.phone"
+           required>
+
+    <label>Delivery Address</label>
+    <textarea name="address"
+              [(ngModel)]="customer.address"
+              required>
+    </textarea>
+
+    <h2>Order Summary</h2>
+
+    @for (item of cartItems(); track item.product.id) {
+
+      <p>
+        {{ item.product.title }}
+        × {{ item.quantity }}
+        -
+        {{ cartService.getSubtotal(item) | currency:'USD' }}
+      </p>
+
+    }
+
+    <h3>
+      Total: {{ cartService.getTotal() | currency:'USD' }}
+    </h3>
+
+    <button type="submit"
+            [disabled]="checkoutForm.invalid || isSubmitting">
+
+      {{ isSubmitting ? 'Submitting...' : 'Confirm Order' }}
+
+    </button>
+
+  </form>
+
+} @else {
+
+  <p>Your cart is empty.</p>
+
+  <button routerLink="/products">
+    Continue Shopping
+  </button>
+
+}
